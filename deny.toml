@@ -2,6 +2,13 @@
 
 [advisories]
 ignore = [
+    # RUSTSEC-2026-0543: chrono is unmaintained (informational, not a
+    # vulnerability). No patched release exists. It reaches the tree through
+    # google-gmail1 and google-apis-common, the generated Gmail client, which
+    # use chrono in their own types. Tracked: jerus-org/pcu#1153. Remove when
+    # google-apis-common no longer depends on chrono.
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; transitive via google-gmail1 and google-apis-common" },
+
     # google-apis-common 8.0.0: project unmaintained (RUSTSEC-2025-0066).
     # Core transitive dependency of google-gmail1 which is the only available
     # Rust client for the Gmail API. No alternative available upstream.
