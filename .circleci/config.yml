@@ -57,7 +57,10 @@ workflows:
           sonarcloud: false
           # RUSTSEC-2025-0066: google-apis-common unmaintained — core transitive
           # dependency of google-gmail1; no maintained Gmail API alternative exists.
-          ignore_advisories: RUSTSEC-2025-0066
+          # RUSTSEC-2026-0543: chrono unmaintained — used by google-gmail1 and
+          # google-apis-common; tracked in jerus-org/pcu#1153.
+          # The advisory ids are separated by spaces.
+          ignore_advisories: RUSTSEC-2025-0066 RUSTSEC-2026-0543
           filters:
             branches:
               only:
@@ -68,7 +71,10 @@ workflows:
           context: SonarCloud
           # RUSTSEC-2025-0066: google-apis-common unmaintained — core transitive
           # dependency of google-gmail1; no maintained Gmail API alternative exists.
-          ignore_advisories: RUSTSEC-2025-0066
+          # RUSTSEC-2026-0543: chrono unmaintained — used by google-gmail1 and
+          # google-apis-common; tracked in jerus-org/pcu#1153.
+          # The advisory ids are separated by spaces.
+          ignore_advisories: RUSTSEC-2025-0066 RUSTSEC-2026-0543
           filters:
             branches:
               ignore:
