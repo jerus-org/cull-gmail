@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (pr [#255])
 - docs: add CLAUDE.md with agent rules
   (pr [#256])
+- chore: add verify-signatures policy
+  (pr [#257])
 
 ### Fixed
 
@@ -704,6 +706,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#246]: https://github.com/jerus-org/cull-gmail/pull/246
 [#255]: https://github.com/jerus-org/cull-gmail/pull/255
 [#256]: https://github.com/jerus-org/cull-gmail/pull/256
+[#257]: https://github.com/jerus-org/cull-gmail/pull/257
 [Unreleased]: https://github.com/jerus-org/cull-gmail/compare/v0.1.12...HEAD
 [0.1.12]: https://github.com/jerus-org/cull-gmail/compare/v0.1.11...v0.1.12
 [0.1.11]: https://github.com/jerus-org/cull-gmail/compare/v0.1.10...v0.1.11
