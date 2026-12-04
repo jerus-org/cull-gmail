@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (pr [#256])
 - chore: add verify-signatures policy
   (pr [#257])
+- chore-turn on the verify-signatures hard stop(pr [#258])
 
 ### Fixed
 
@@ -711,6 +712,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#257]: https://github.com/jerus-org/cull-gmail/pull/257
 [#247]: https://github.com/jerus-org/cull-gmail/pull/247
 [#248]: https://github.com/jerus-org/cull-gmail/pull/248
+[#258]: https://github.com/jerus-org/cull-gmail/pull/258
 [Unreleased]: https://github.com/jerus-org/cull-gmail/compare/v0.1.12...HEAD
 [0.1.12]: https://github.com/jerus-org/cull-gmail/compare/v0.1.11...v0.1.12
 [0.1.11]: https://github.com/jerus-org/cull-gmail/compare/v0.1.10...v0.1.11
