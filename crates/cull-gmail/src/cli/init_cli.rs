@@ -60,11 +60,11 @@
 //! - **Backup Safety**: Existing files are backed up with timestamps before overwriting
 //! - **Interactive Confirmation**: Prompts for confirmation before overwriting existing files
 
-use chrono::Local;
 use clap::Parser;
 use dialoguer::{Confirm, Input};
 use google_gmail1::yup_oauth2::ConsoleApplicationSecret;
 use indicatif::{ProgressBar, ProgressStyle};
+use jiff::Zoned;
 use std::path::{Path, PathBuf};
 use std::{env, fs};
 
@@ -964,7 +964,7 @@ impl InitCli {
 
     /// Create a timestamped backup of a file.
     fn create_backup(&self, file_path: &Path) -> Result<()> {
-        let timestamp = Local::now().format("%Y%m%d%H%M%S");
+        let timestamp = Zoned::now().strftime("%Y%m%d%H%M%S");
         let backup_path = file_path.with_extension(format!("bak-{timestamp}"));
 
         log::info!(
