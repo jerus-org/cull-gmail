@@ -49,6 +49,9 @@ docs/                        # sources the crate and root READMEs are built from
 - `deny.toml` (workspace root) is the single source of truth for advisory
   ignores and license policy. `.cargo/audit.toml` is derived from it by
   `jci-audit sync`: never edit it by hand.
+- `pcu.toml` holds the `verify-signatures` policy. It is read from `main`, never
+  from the branch under review. Only GitHub App bot addresses go in its allow
+  list; people are trusted by being collaborators with write access.
 - `PRLOG.md` and `crates/cull-gmail/CHANGELOG.md` are generated: do not edit
   them. Both READMEs are rebuilt at release from `docs/`: edit the sources.
 
@@ -87,5 +90,6 @@ CircleCI, 3-file model (`.circleci/{config.yml,release.yml,update_prlog.yml}`)
 on `jerus-org/circleci-toolkit` (version pinned in those files, bumped by
 Renovate). Release calculates versions before an approval gate, then
 `toolkit/release_crate` and `toolkit/release_prlog`. A pull request runs
-`verify_commit_signatures`, the required and optional builds, the common tests,
-the doc build, idiomatic Rust (fmt and clippy) and the security audit.
+`verify_commit_signatures`, which reads `pcu.toml` from `main`, the required and
+optional builds, the common tests, the doc build, idiomatic Rust (fmt and
+clippy) and the security audit.
