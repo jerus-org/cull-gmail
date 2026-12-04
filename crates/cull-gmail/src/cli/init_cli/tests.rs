@@ -285,6 +285,51 @@ mod unit_tests {
         assert_eq!(backup_content, "test content");
     }
 
+    /// Seconds since the Unix epoch for a civil date and time, read as UTC
+    /// (proleptic Gregorian), from `std` arithmetic alone.
+    fn epoch_seconds(year: i64, month: i64, day: i64, hms: (i64, i64, i64)) -> i64 {
+        let y = year - i64::from(month <= 2);
+        let era = y.div_euclid(400);
+        let yoe = y - era * 400;
+        let mp = (month + 9) % 12;
+        let doy = (153 * mp + 2) / 5 + day - 1;
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        let days = era * 146_097 + doe - 719_468;
+        days * 86_400 + hms.0 * 3_600 + hms.1 * 60 + hms.2
+    }
+
+    #[test]
+    fn test_create_backup_timestamp_is_local_time_digits() {
+        let temp_dir = TempDir::new().unwrap();
+        let test_file = temp_dir.path().join("test.txt");
+        fs::write(&test_file, "test content").unwrap();
+
+        create_test_init_cli().create_backup(&test_file).unwrap();
+
+        let name = fs::read_dir(temp_dir.path())
+            .unwrap()
+            .filter_map(|entry| Some(entry.ok()?.file_name().to_string_lossy().to_string()))
+            .find(|name| name.starts_with("test.bak-"))
+            .expect("a backup file");
+        let stamp = name.strip_prefix("test.bak-").unwrap();
+
+        // YYYYMMDDHHMMSS: fourteen digits that are the current local time.
+        // Read as UTC the stamp is the real time shifted by the zone offset,
+        // so it is within a day of the real time in any zone.
+        assert_eq!(14, stamp.len(), "{stamp}");
+        assert!(stamp.bytes().all(|b| b.is_ascii_digit()), "{stamp}");
+        let n = |range: std::ops::Range<usize>| stamp[range].parse::<i64>().unwrap();
+        let stamped = epoch_seconds(n(0..4), n(4..6), n(6..8), (n(8..10), n(10..12), n(12..14)));
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs() as i64;
+        assert!(
+            (stamped - now).abs() <= 26 * 3_600,
+            "{stamp} is not near now"
+        );
+    }
+
     #[cfg(unix)]
     #[test]
     fn test_set_permissions() {

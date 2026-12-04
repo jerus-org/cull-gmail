@@ -24,7 +24,7 @@
 
 use std::{collections::BTreeSet, fmt};
 
-use chrono::{DateTime, Datelike, Local, TimeDelta, TimeZone};
+use jiff::{Span, Zoned, civil::Date};
 use serde::{Deserialize, Serialize};
 
 use crate::{MessageAge, Retention, eol_action::EolAction};
@@ -370,30 +370,30 @@ impl EolRule {
     /// }
     /// ```
     pub(crate) fn eol_query(&self) -> Option<String> {
-        let today = chrono::Local::now();
+        let today = Zoned::now().date();
         self.calculate_for_date(today)
     }
 
-    fn calculate_for_date(&self, today: DateTime<Local>) -> Option<String> {
+    fn calculate_for_date(&self, today: Date) -> Option<String> {
         let message_age = MessageAge::parse(&self.retention)?;
         log::debug!("testing for {message_age}");
 
         let deadline = match message_age {
             MessageAge::Days(c) => {
-                let delta = TimeDelta::days(c);
+                let delta = Span::new().try_days(c).ok()?;
                 log::debug!("delta for change: {delta}");
-                let deadline = today.checked_sub_signed(delta)?;
+                let deadline = today.checked_sub(delta).ok()?;
                 log::debug!("calculated deadline: {deadline}");
                 deadline
             }
             MessageAge::Weeks(c) => {
-                let delta = TimeDelta::weeks(c);
-                today.checked_sub_signed(delta)?
+                let delta = Span::new().try_weeks(c).ok()?;
+                today.checked_sub(delta).ok()?
             }
             MessageAge::Months(c) => {
-                let day = today.day();
-                let month = today.month();
-                let year = today.year();
+                let day = u32::from(today.day().unsigned_abs());
+                let month = u32::from(today.month().unsigned_abs());
+                let year = i32::from(today.year());
                 let mut years = c as i32 / 12;
                 let months = c % 12;
                 let mut new_month = month - months as u32;
@@ -405,29 +405,35 @@ impl EolRule {
 
                 let new_year = year - years;
 
-                Local
-                    .with_ymd_and_hms(new_year, new_month, day, 0, 0, 0)
-                    .single()?
+                Date::new(
+                    i16::try_from(new_year).ok()?,
+                    i8::try_from(new_month).ok()?,
+                    i8::try_from(day).ok()?,
+                )
+                .ok()?
             }
             MessageAge::Years(c) => {
-                let day = today.day();
-                let month = today.month();
-                let year = today.year();
+                let day = u32::from(today.day().unsigned_abs());
+                let month = u32::from(today.month().unsigned_abs());
+                let year = i32::from(today.year());
                 let new_year = year - c as i32;
 
-                Local
-                    .with_ymd_and_hms(new_year, month, day, 0, 0, 0)
-                    .single()?
+                Date::new(
+                    i16::try_from(new_year).ok()?,
+                    i8::try_from(month).ok()?,
+                    i8::try_from(day).ok()?,
+                )
+                .ok()?
             }
         };
 
-        Some(format!("before: {}", deadline.format("%Y-%m-%d")))
+        Some(format!("before: {deadline}"))
     }
 }
 
 #[cfg(test)]
 mod test {
-    use chrono::{Local, TimeZone};
+    use jiff::civil::Date;
 
     use crate::{MessageAge, Retention, rules::eol_rule::EolRule, test_utils::get_test_logger};
 
@@ -486,10 +492,7 @@ mod test {
     fn test_eol_query_for_eol_rule_5_years() {
         let rule = build_test_rule(crate::MessageAge::Years(5));
 
-        let test_today = Local
-            .with_ymd_and_hms(2025, 9, 15, 0, 0, 0)
-            .single()
-            .unwrap();
+        let test_today = day(2025, 9, 15);
         let query = rule
             .calculate_for_date(test_today)
             .expect("Failed to calculate query");
@@ -501,10 +504,7 @@ mod test {
     fn test_eol_query_for_eol_rule_1_month() {
         let rule = build_test_rule(crate::MessageAge::Months(1));
 
-        let test_today = Local
-            .with_ymd_and_hms(2025, 9, 15, 0, 0, 0)
-            .single()
-            .unwrap();
+        let test_today = day(2025, 9, 15);
         let query = rule
             .calculate_for_date(test_today)
             .expect("Failed to calculate query");
@@ -516,10 +516,7 @@ mod test {
     fn test_eol_query_for_eol_rule_13_weeks() {
         let rule = build_test_rule(crate::MessageAge::Weeks(13));
 
-        let test_today = Local
-            .with_ymd_and_hms(2025, 9, 15, 0, 0, 0)
-            .single()
-            .unwrap();
+        let test_today = day(2025, 9, 15);
         let query = rule
             .calculate_for_date(test_today)
             .expect("Failed to calculate query");
@@ -531,10 +528,7 @@ mod test {
     fn test_eol_query_for_eol_rule_365_days() {
         let rule = build_test_rule(crate::MessageAge::Days(365));
 
-        let test_today = Local
-            .with_ymd_and_hms(2025, 9, 15, 0, 0, 0)
-            .single()
-            .unwrap();
+        let test_today = day(2025, 9, 15);
         let query = rule
             .calculate_for_date(test_today)
             .expect("Failed to calculate query");
@@ -547,14 +541,92 @@ mod test {
         get_test_logger();
         let rule = build_test_rule(crate::MessageAge::Days(6580));
 
-        let test_today = Local
-            .with_ymd_and_hms(2025, 9, 15, 0, 0, 0)
-            .single()
-            .unwrap();
+        let test_today = day(2025, 9, 15);
         let query = rule
             .calculate_for_date(test_today)
             .expect("Failed to calculate query");
 
         assert_eq!("before: 2007-09-10", query);
+    }
+
+    fn day(year: i16, month: i8, day: i8) -> Date {
+        Date::new(year, month, day).unwrap()
+    }
+
+    fn query_for(age: MessageAge, today: Date) -> Option<String> {
+        build_test_rule(age).calculate_for_date(today)
+    }
+
+    #[test]
+    fn test_eol_query_days_cross_leap_day_and_year_end() {
+        assert_eq!(
+            Some("before: 2024-02-29".to_string()),
+            query_for(MessageAge::Days(1), day(2024, 3, 1))
+        );
+        assert_eq!(
+            Some("before: 2024-12-31".to_string()),
+            query_for(MessageAge::Days(1), day(2025, 1, 1))
+        );
+        assert_eq!(
+            Some("before: 2023-03-01".to_string()),
+            query_for(MessageAge::Days(366), day(2024, 3, 1))
+        );
+    }
+
+    #[test]
+    fn test_eol_query_months_wrap_into_previous_year() {
+        let today = || day(2025, 9, 15);
+        // 8 months back stays in the year; 9 lands on December of the last.
+        assert_eq!(
+            Some("before: 2025-01-15".to_string()),
+            query_for(MessageAge::Months(8), today())
+        );
+        assert_eq!(
+            Some("before: 2024-12-15".to_string()),
+            query_for(MessageAge::Months(9), today())
+        );
+        assert_eq!(
+            Some("before: 2024-09-15".to_string()),
+            query_for(MessageAge::Months(12), today())
+        );
+        assert_eq!(
+            Some("before: 2024-08-15".to_string()),
+            query_for(MessageAge::Months(13), today())
+        );
+    }
+
+    #[test]
+    fn test_eol_query_is_none_when_the_target_day_does_not_exist() {
+        // 31 March minus a month is "31 February".
+        assert_eq!(None, query_for(MessageAge::Months(1), day(2025, 3, 31)));
+        // 29 February minus a year is 29 February in a non-leap year.
+        assert_eq!(None, query_for(MessageAge::Years(1), day(2024, 2, 29)));
+        // ...but four years back is a leap year again.
+        assert_eq!(
+            Some("before: 2020-02-29".to_string()),
+            query_for(MessageAge::Years(4), day(2024, 2, 29))
+        );
+    }
+
+    #[test]
+    fn test_eol_query_is_none_without_a_valid_retention() {
+        let rule = EolRule::new(1);
+        assert_eq!(None, rule.calculate_for_date(day(2025, 9, 15)));
+    }
+
+    #[test]
+    fn test_eol_query_uses_the_local_date_today() {
+        let rule = build_test_rule(MessageAge::Days(1));
+        let query = rule.eol_query().expect("a query for one day");
+        let date = query.strip_prefix("before: ").expect("`before: ` prefix");
+
+        // One day before the local date. The local date is within a day of the
+        // UTC date in any zone, so the result is between two days ago and today.
+        let [two_days_ago, yesterday, today, ..] = crate::test_utils::utc_dates_around_now();
+        assert!(
+            [&two_days_ago, &yesterday, &today].contains(&&date.to_string()),
+            "{date} is not between {two_days_ago} and {today}"
+        );
+        assert_eq!(10, date.len());
     }
 }

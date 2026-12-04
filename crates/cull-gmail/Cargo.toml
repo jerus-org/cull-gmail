@@ -22,7 +22,6 @@ include = [
 
 [dependencies]
 base64.workspace = true
-chrono.workspace = true
 clap.workspace = true
 clap-verbosity-flag.workspace = true
 config.workspace = true
@@ -32,6 +31,7 @@ flate2.workspace = true
 google-gmail1.workspace = true
 hyper-rustls.workspace = true
 indicatif.workspace = true
+jiff.workspace = true
 lazy-regex.workspace = true
 log.workspace = true
 serde.workspace = true
