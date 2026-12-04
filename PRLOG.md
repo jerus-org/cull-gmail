@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - chore-make the security audit pass(pr [#253])
 - refactor-use jiff not chrono in cull-gmail(pr [#252])
+- chore: audit baseline, toolkit 8.1.1, drop WARP.md
+  (pr [#255])
 
 ### Fixed
 
@@ -698,6 +700,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#253]: https://github.com/jerus-org/cull-gmail/pull/253
 [#252]: https://github.com/jerus-org/cull-gmail/pull/252
 [#246]: https://github.com/jerus-org/cull-gmail/pull/246
+[#255]: https://github.com/jerus-org/cull-gmail/pull/255
 [Unreleased]: https://github.com/jerus-org/cull-gmail/compare/v0.1.12...HEAD
 [0.1.12]: https://github.com/jerus-org/cull-gmail/compare/v0.1.11...v0.1.12
 [0.1.11]: https://github.com/jerus-org/cull-gmail/compare/v0.1.10...v0.1.11
