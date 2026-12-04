@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - deps: update rust crate clap to 4.6.10(pr [#246])
 - deps: update rust crate env_logger to 0.11.12(pr [#247])
+- deps: update rust crate flate2 to 1.1.11(pr [#248])
 
 ## [0.1.12] - 2026-10-25
 
@@ -709,6 +710,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#256]: https://github.com/jerus-org/cull-gmail/pull/256
 [#257]: https://github.com/jerus-org/cull-gmail/pull/257
 [#247]: https://github.com/jerus-org/cull-gmail/pull/247
+[#248]: https://github.com/jerus-org/cull-gmail/pull/248
 [Unreleased]: https://github.com/jerus-org/cull-gmail/compare/v0.1.12...HEAD
 [0.1.12]: https://github.com/jerus-org/cull-gmail/compare/v0.1.11...v0.1.12
 [0.1.11]: https://github.com/jerus-org/cull-gmail/compare/v0.1.10...v0.1.11
