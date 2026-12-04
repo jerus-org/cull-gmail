@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore-make the security audit pass(pr [#253])
 - refactor-use jiff not chrono in cull-gmail(pr [#252])
 
+### Fixed
+
+- deps: update rust crate clap to 4.6.10(pr [#246])
+
 ## [0.1.12] - 2026-10-25
 
 ### Changed
@@ -693,6 +697,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#245]: https://github.com/jerus-org/cull-gmail/pull/245
 [#253]: https://github.com/jerus-org/cull-gmail/pull/253
 [#252]: https://github.com/jerus-org/cull-gmail/pull/252
+[#246]: https://github.com/jerus-org/cull-gmail/pull/246
 [Unreleased]: https://github.com/jerus-org/cull-gmail/compare/v0.1.12...HEAD
 [0.1.12]: https://github.com/jerus-org/cull-gmail/compare/v0.1.11...v0.1.12
 [0.1.11]: https://github.com/jerus-org/cull-gmail/compare/v0.1.10...v0.1.11
