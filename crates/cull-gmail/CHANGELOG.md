@@ -5,9 +5,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.13] - 2026-12-22
+
+Summary: Changed[1], Fixed[5]
+
+### Fixed
+
+ - fix(deps): update rust crate toml to 1.2.3
+ - fix(deps): update rust crate log to 0.4.35
+ - fix(deps): update rust crate flate2 to 1.1.11
+ - fix(deps): update rust crate env_logger to 0.11.12
+ - fix(deps): update rust crate clap to 4.6.10
+
+### Changed
+
+ - refactor: use jiff not chrono in cull-gmail
+
 ## [0.1.12] - 2026-10-25
 
-Summary: Chore[1], Fixed[14]
+Summary: Chore[2], Fixed[14]
 
 ### Fixed
 
@@ -53,7 +69,7 @@ Summary: Chore[1], Fixed[7]
 
 ## [0.1.9] - 2026-06-30
 
-Summary: Chore[1], Fixed[14]
+Summary: Chore[1], Fixed[13]
 
 ### Fixed
 
@@ -63,7 +79,6 @@ Summary: Chore[1], Fixed[14]
  - fix(deps): update rust crate serde_json to 1.0.150
  - fix(deps): update rust crate log to 0.4.33
  - fix(deps): update rust crate config to 0.15.25
- - fix(deps): update rust crate chrono to 0.4.45
  - fix(deps): update rust crate assert_fs to 1.1.4
  - fix(deps): update rust crate assert_cmd to 2.2.2
  - fix(deps): update rust crate tokio to 1.52.1
@@ -100,7 +115,7 @@ Summary: Added[1], Chore[1]
 
 ## [0.1.5] - 2026-03-13
 
-Summary: Chore[3], Fixed[11]
+Summary: Chore[3], Fixed[10]
 
 ### Fixed
 
@@ -112,13 +127,12 @@ Summary: Chore[3], Fixed[11]
  - fix(deps): update rust crate indicatif to 0.18.4
  - fix(deps): update rust crate futures to 0.3.32
  - fix(deps): update rust crate clap to 4.6.0
- - fix(deps): update rust crate chrono to 0.4.44
  - fix(deps): update rust crate config to 0.15.21
  - fix(tests): use CARGO_BIN_EXE to locate binary in integration tests
 
 ## [0.1.4] - 2026-02-14
 
-Summary: Fixed[31]
+Summary: Fixed[30]
 
 ### Fixed
 
@@ -136,7 +150,6 @@ Summary: Fixed[31]
  - fix(deps): update rust crate hyper-rustls to 0.27.7
  - fix(deps): update rust crate flate2 to 1.1.8
  - fix(deps): update rust crate clap to 4.5.54
- - fix(deps): update rust crate chrono to 0.4.43
  - fix(deps): update rust crate tempfile to 3.24.0
  - fix(deps): update rust crate dialoguer to 0.12.0
  - fix(deps): update rust crate toml to 0.9.11
@@ -154,7 +167,8 @@ Summary: Fixed[31]
  - fix(deps): update rust crate base64 to 0.22.1
  - fix(deps): update rust crate assert_fs to 1.1.3
 
-[Unreleased]: https://github.com/jerus-org/cull-gmail/compare/v0.1.11...HEAD
+[Unreleased]: https://github.com/jerus-org/cull-gmail/compare/v0.1.12...HEAD
+[0.1.12]: https://github.com/jerus-org/cull-gmail/compare/v0.1.11...v0.1.12
 [0.1.11]: https://github.com/jerus-org/cull-gmail/compare/v0.1.10...v0.1.11
 [0.1.10]: https://github.com/jerus-org/cull-gmail/compare/v0.1.9...v0.1.10
 [0.1.9]: https://github.com/jerus-org/cull-gmail/compare/v0.1.8...v0.1.9
